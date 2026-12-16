@@ -1,0 +1,8 @@
+# Mat khau WiFi va token CoreIoT
+secrets.h
+
+# File rac cua macOS
+.DS_Store
+
+# Ket qua bien dich
+build/
