@@ -29,6 +29,7 @@ static const uint8_t KEYPAD_COLS_PINS[3] = {27, 14, 13};
 #define THOI_GIAN_MO_CUA_MS      3000    // relay mo bao lau moi lan
 #define THOI_GIAN_NAP_THE_MS     10000   // cua so nap the sau khi nhap dung ma (da chot 10 s)
 #define CHONG_QUET_DUP_MS        5000    // bo qua cung 1 the quet lai trong khoang nay
+#define CHONG_DUP_SAU_NAP_MS     2000    // nhu tren, nhung ngay sau khi quet trong cua so nap the (de quet vao duoc ngay)
 #define HET_HAN_NHAP_MA_MS       10000   // dang nhap ma ma bo do qua lau thi huy
 #define HET_HAN_DOI_MA_MS        20000   // che do doi ma: 20 s khong bam phim thi huy
 #define SO_LAN_SAI_TOI_DA        5       // F13: sai mat khau lien tiep bao nhieu lan thi khoa keypad

@@ -69,6 +69,7 @@ bool choPhepDoiMa = false;   // cong tac tren dashboard; mat dien -> tat
 uint32_t hanDongCua = 0;
 
 uint8_t uidCuoi[10]; uint8_t lenCuoi = 0; uint32_t lucQuetCuoi = 0;
+uint32_t chongDupMs = CHONG_QUET_DUP_MS;
 
 String tb1, tb2; uint32_t hanThongBao = 0;
 bool oledOk = false, rc522Ok = false, coWifi = false, mqttTruoc = false;
@@ -235,14 +236,17 @@ void tuChoi(const char *lyDo, const String &uid, const char *ketQua) {
 }
 
 void xuLyThe(const uint8_t *uid, uint8_t len) {
-  // Chong quet dup: cung 1 the trong CHONG_QUET_DUP_MS thi bo qua
-  if (len == lenCuoi && memcmp(uid, uidCuoi, len) == 0 && millis() - lucQuetCuoi < CHONG_QUET_DUP_MS) return;
+  // Chong quet dup: cung 1 the trong chongDupMs thi bo qua.
+  // Trong cua so nap the thi luon xu ly, ke ca the vua quet xong (cua so dong ngay sau 1 the).
+  bool dangNap = (cheDo == NAP_THE);
+  if (!dangNap && len == lenCuoi && memcmp(uid, uidCuoi, len) == 0 && millis() - lucQuetCuoi < chongDupMs) return;
   memcpy(uidCuoi, uid, len); lenCuoi = len; lucQuetCuoi = millis();
+  chongDupMs = dangNap ? CHONG_DUP_SAU_NAP_MS : CHONG_QUET_DUP_MS;
 
   String uidS = CardStore::uidThanhChuoi(uid, len);
   int idx = kho.timThe(uid, len);
 
-  if (cheDo == NAP_THE) {
+  if (dangNap) {
     cheDo = CHO;
     if (idx >= 0) {
       thongBao("THE DA CO", uidS); bipLoi();
@@ -513,6 +517,14 @@ bool khoiDongRc522() {
   return !(v == 0x00 || v == 0xFF);
 }
 
+// Dau doc co the tu reset (nhieu khi relay dong/ngat, sut nguon): chip van tra loi
+// nhung anten da tat nen khong doc duoc the. Kiem tra ca hai.
+bool rc522ConTot() {
+  byte v = rfid.PCD_ReadRegister(MFRC522::VersionReg);
+  if (v == 0x00 || v == 0xFF) return false;
+  return (rfid.PCD_ReadRegister(MFRC522::TxControlReg) & 0x03) == 0x03;   // 2 bit bat anten
+}
+
 // ============================================================================
 void setup() {
   digitalWrite(PIN_RELAY, RELAY_ACTIVE_LOW ? HIGH : LOW);   // relay tat truoc khi bat OUTPUT
@@ -573,6 +585,13 @@ void loop() {
       xuLyThe(rfid.uid.uidByte, rfid.uid.size);
       rfid.PICC_HaltA();
       rfid.PCD_StopCrypto1();
+    }
+    if (now - lanThuRc522 > 2000) {   // kiem tra dau doc moi 2 s, hong thi khoi dong lai ngay
+      lanThuRc522 = now;
+      if (!rc522ConTot()) {
+        Serial.println("[RC522] dau doc bi reset/mat ket noi -> khoi dong lai");
+        rc522Ok = khoiDongRc522();
+      }
     }
   } else if (now - lanThuRc522 > 5000) {   // dau doc loi -> thu lai moi 5 s
     lanThuRc522 = now;

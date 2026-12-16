@@ -2,7 +2,7 @@
 
 Đồ án chuyên ngành **HK261-DAGD1-552**. Hệ thống dùng ESP32 để mở cửa thư viện bằng thẻ RFID hoặc mật khẩu, đếm số người đang ở trong, và theo dõi, điều khiển từ xa qua CoreIoT.
 
-> **Trạng thái (16/12/2026):** đang làm giai đoạn 1, kiểm thử tổng thể chưa chạy xong.
+> **Trạng thái (16/12/2026):** đang làm giai đoạn 1, đã kiểm thử trên mạch; còn chờ xác nhận phần tự đưa số người về 0 khi sang ngày mới.
 
 ## Tính năng
 
@@ -13,10 +13,11 @@
 | Nhập mật khẩu trên keypad để mở cửa và nạp thẻ mới trong 10 giây | Đã chạy trên mạch |
 | Gửi số liệu và lịch sử ra/vào lên dashboard CoreIoT | Đã chạy trên mạch |
 | Đổi mật khẩu bằng keypad khi dashboard cho phép | Đã chạy trên mạch |
-| Mở cửa, giữ cửa mở từ dashboard | Đã viết, chờ kiểm thử |
-| Đưa số người về 0 khi sang ngày mới hoặc từ dashboard | Đã viết, chờ kiểm thử |
-| Khóa, mở lại, xóa thẻ từ dashboard | Đã viết, chờ kiểm thử |
-| Khóa keypad 60 giây khi sai mật khẩu 5 lần liên tiếp | Đã viết, chờ kiểm thử |
+| Mở cửa, giữ cửa mở từ dashboard | Đã chạy trên mạch |
+| Đưa số người về 0 từ dashboard | Đã chạy trên mạch |
+| Tự đưa số người về 0 khi sang ngày mới | Đã viết, chờ xác nhận |
+| Khóa, mở lại, xóa thẻ từ dashboard | Đã chạy trên mạch |
+| Khóa keypad 60 giây khi sai mật khẩu 5 lần liên tiếp | Đã chạy trên mạch |
 | Hiện tên, MSSV từ thẻ sinh viên; cơ sở dữ liệu riêng | Để giai đoạn 2 |
 
 Khi mất WiFi, máy vẫn quẹt thẻ, nhập mật khẩu và đếm người. Các sự kiện xảy ra lúc mất mạng chưa được gửi bù lên CoreIoT.

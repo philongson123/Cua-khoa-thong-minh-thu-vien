@@ -1,6 +1,6 @@
 # Hướng dẫn test module ngày 13/12 (ESP32 30 pin)
 
-> Trạng thái: 💡 **Đề xuất, chưa chốt.** Bảng chân dưới đây do mình chọn để tránh các chân dễ gây lỗi khi khởi động.
+> Trạng thái: 💡 **Đề xuất, chưa chốt.** Bảng chân dưới đây được chọn để tránh các chân dễ gây lỗi khi khởi động.
 > ⚠️ **Chưa kiểm chứng trên phần cứng thật.** Code mới chỉ biên dịch thử trên máy (xem mục 6).
 
 ---
@@ -36,7 +36,7 @@
 | Vai trò (giả định) | Hàng 1 | Hàng 2 | Hàng 3 | Hàng 4 | Cột 1 | Cột 2 | Cột 3 |
 | Nối vào ESP32 | **D32** | **D33** | **D25** | **D26** | **D27** | **D14** | **D13** |
 
-⚠️ Thứ tự chân keypad mỗi hãng mỗi khác, mình chưa kiểm chứng loại của bạn. Nếu bấm phím mà Serial in ra sai ký tự, đọc mục 4 để sửa trong code (không phải đổi dây).
+⚠️ Thứ tự chân keypad mỗi hãng mỗi khác, chưa kiểm chứng với loại đang dùng. Nếu bấm phím mà Serial in ra sai ký tự, đọc mục 4 để sửa trong code (không phải đổi dây).
 
 ### Module relay 2 kênh (trong kit), buzzer, LED
 
@@ -65,10 +65,10 @@
 
 ## 2. Cài đặt (Arduino IDE)
 
-1. **Board:** Tools → Board → esp32 → **ESP32 Dev Module** (máy bạn đã cài gói esp32).
+1. **Board:** Tools → Board → esp32 → **ESP32 Dev Module** (máy đang dùng đã cài gói esp32).
 2. **Thư viện** (Sketch → Include Library → Manage Libraries):
 
-| Thư viện | Tác giả | Máy bạn |
+| Thư viện | Tác giả | Máy đang dùng |
 |---|---|---|
 | MFRC522 | GithubCommunity | ✅ Đã có (1.4.10) |
 | Keypad | Mark Stanley, Alexander Brevig | ✅ Đã có (3.1.1) |
@@ -137,7 +137,7 @@ Ghi lại kết quả vào bảng ở mục 5. Chụp ảnh mạch và màn hìn
 | test04_relay_buzzer_led | ✅ |
 | test05_tong_hop | ✅ Cả bản SSD1306 (mặc định) và SH1106 |
 
-**Lỗi thư viện MFRC522 1.4.10 đã sửa trên máy bạn:** với gói esp32 3.x, file `~/Documents/Arduino/libraries/MFRC522/src/MFRC522Extended.cpp` báo lỗi *ordered comparison of pointer with integer zero* ở dòng 824 và 847. Mình đã sửa `backLen > 0` thành `backLen != nullptr` ở 2 dòng đó. Nếu dùng máy khác (máy trường) mà gặp lỗi này, sửa y như vậy.
+**Lỗi thư viện MFRC522 1.4.10 đã sửa trên máy đang dùng:** với gói esp32 3.x, file `~/Documents/Arduino/libraries/MFRC522/src/MFRC522Extended.cpp` báo lỗi *ordered comparison of pointer with integer zero* ở dòng 824 và 847. Đã sửa `backLen > 0` thành `backLen != nullptr` ở 2 dòng đó. Nếu dùng máy khác (máy trường) mà gặp lỗi này, sửa y như vậy.
 
 Biên dịch được **không có nghĩa là chạy đúng trên phần cứng**; phải nạp và test thật ngày 13/12.
 

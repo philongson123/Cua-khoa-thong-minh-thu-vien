@@ -1,7 +1,7 @@
 # Kế hoạch đồ án chuyên ngành
 
-> **Trạng thái tài liệu:** v1.6 (16/12/2026). **Kế hoạch giai đoạn 1 đã chốt.** Vẫn còn vài chi tiết ghi 💡 (đề xuất) sẽ chốt khi làm; hạn giai đoạn cuối chờ bạn báo.
-> Ký hiệu: ✅ **Đã chốt** (bạn đã xác nhận) · 💡 **Đề xuất, chưa chốt** · ❓ **Câu hỏi mở** · ⚠️ **Chưa kiểm chứng**
+> **Trạng thái tài liệu:** v1.6 (16/12/2026). **Kế hoạch giai đoạn 1 đã chốt.** Vẫn còn vài chi tiết ghi 💡 (đề xuất) sẽ chốt khi làm; hạn giai đoạn cuối chưa xác định.
+> Ký hiệu: ✅ **Đã chốt** · 💡 **Đề xuất, chưa chốt** · ❓ **Câu hỏi mở** · ⚠️ **Chưa kiểm chứng**
 
 ---
 
@@ -12,15 +12,15 @@
 | Mã đề tài | HK261-DAGD1-552 | ✅ |
 | Tên đề tài | Hệ thống kiểm soát bạn đọc ra, vào thư viện | ✅ |
 | Bài toán | An ninh ra vào thư viện; đếm số người đang ở trong thư viện | ✅ |
-| Hạn giai đoạn 1 | Trong 1 tuần, tức khoảng **19/12/2026** (ngày do mình quy đổi từ "1 tuần", bạn sửa nếu sai) | ✅ |
-| Hạn giai đoạn cuối (hạn 2) | Bạn sẽ báo sau | ❓ |
+| Hạn giai đoạn 1 | Trong 1 tuần, tức khoảng **19/12/2026** (quy đổi từ "1 tuần") | ✅ |
+| Hạn giai đoạn cuối (hạn 2) | Chưa xác định | ❓ |
 | Hình thức | Làm **cá nhân** | ✅ |
 
 ---
 
 ## 2. Yêu cầu chức năng
 
-### 2.1. Đã chốt ✅ (theo mô tả của bạn)
+### 2.1. Đã chốt ✅ (theo mô tả đề tài)
 
 - **F1 – Quẹt thẻ mở cửa:** Đọc thẻ NFC/RFID; nếu UID thẻ có trong cơ sở dữ liệu thì kích relay mở khóa.
 - **F2 – Nhập mật khẩu keypad = mở khóa + nạp thẻ** (cập nhật 12/12/2026): nhập đúng mật khẩu 4 ký tự → **relay mở khóa ngay**, đồng thời mở cửa sổ **10 giây** để nạp thẻ mới.
@@ -47,7 +47,7 @@
 
 ## 3. Phần cứng
 
-### 3.1. Linh kiện bạn đã nêu ✅
+### 3.1. Linh kiện chính ✅
 
 - ✅ **Board: ESP32 30 pin** (xem mục 3.3), dùng kèm module relay rời
 - Module đọc thẻ **MFRC522** (RC522)
@@ -68,10 +68,10 @@
 - Board không có relay sẵn → dùng module relay rời.
 - RC522 phải được hàn chân chắc chắn và **cấp 3.3V, không cấp 5V**.
 
-### 3.3b. Nguồn tham khảo ảnh bạn gửi (12/12/2026)
+### 3.3b. Ảnh tham khảo (12/12/2026)
 - Ảnh 1: ESP32 30 pin gắn trên đế mở rộng có hàng chân G-V-S và jack nguồn DC.
 - Ảnh 2: Keypad 3x4 màng mềm, đầu cắm 7 lỗ.
-- Ảnh 3: Bộ ESP32 Basic Starter Kit (ESP32, module 2 relay, OLED, buzzer, LED, breadboard, dây Dupont). ✅ Bạn **đã có** bộ này.
+- Ảnh 3: Bộ ESP32 Basic Starter Kit (ESP32, module 2 relay, OLED, buzzer, LED, breadboard, dây Dupont). ✅ **Đã có** bộ này.
 
 ### 3.3c. Linh kiện có sẵn và cần mua
 
@@ -143,7 +143,7 @@ Relay 💡: Relay 1 = khóa cửa (dùng chung cho vào và ra), Relay 2 = đèn
                      └ Bộ nhớ flash (LittleFS): danh sách thẻ + log chờ gửi
 ```
 
-- ⚠️ CoreIoT (coreiot.io) theo mình biết được xây trên nền ThingsBoard, hỗ trợ MQTT, telemetry, attributes và RPC. **Chưa kiểm chứng** với tài khoản/phiên bản trường bạn dùng.
+- ⚠️ CoreIoT (coreiot.io) theo tìm hiểu ban đầu được xây trên nền ThingsBoard, hỗ trợ MQTT, telemetry, attributes và RPC. **Chưa kiểm chứng** với tài khoản/phiên bản trường dùng.
 
 ### 5.2. "Database" đặt ở đâu? ✅ Đã chốt theo giai đoạn
 
@@ -218,24 +218,26 @@ Relay 💡: Relay 1 = khóa cửa (dùng chung cho vào và ra), Relay 2 = đèn
 | T4 – 16/12 | CoreIoT: tạo thiết bị, gửi telemetry qua MQTT, dựng dashboard | Thấy số người + log trên dashboard |
 | T5 – 17/12 | RPC từ dashboard: bật/tắt relay, đổi mật khẩu keypad (+ reset số người, khóa thẻ nếu kịp) | Điều khiển từ xa được |
 | T6 – 18/12 | Kiểm thử tổng thể, sửa lỗi, lắp mô hình, quay video demo dự phòng | Bảng kết quả kiểm thử, video |
-| T7 – 19/12 | Viết báo cáo **theo mẫu bạn gửi**, slide | Nộp giai đoạn 1 |
+| T7 – 19/12 | Viết báo cáo **theo mẫu của trường**, slide | Nộp giai đoạn 1 |
 
 > Làm cá nhân nên các ngày chạy tuần tự, không chia song song. Có thể viết dần báo cáo mỗi tối (chụp ảnh, ghi kết quả test) để T7 nhẹ hơn 💡.
 >
 > **Tiến độ thực tế:**
 > - 14/12/2026: nạp được code vào ESP32 30 pin qua cổng `/dev/cu.usbserial-A5069RR4`. test02 (RC522) **chưa đạt**: chân SPI phía ESP32 tốt (loopback 5/5), nghi lỗi ở module RC522 (mối hàn / dây SCK, GND / module hỏng). Việc tiếp theo: hàn lại RC522; làm test03 (keypad) ở buổi sau.
 >
-> - 14/12/2026 (sau): bạn báo **đạt test01, test03, test04**; test02, test05 còn vướng RC522. Đã viết **firmware chính** `firmware/thu_vien_access/` (F1, F2, F3a, F3b, F4, F5, F7, F8, F12 + khóa/xóa thẻ) – biên dịch được, đã nạp chạy offline trên ESP32 30 pin. Chưa kiểm chứng: quẹt thẻ, CoreIoT. Xem `HUONG_DAN_FIRMWARE.md`.
+> - 14/12/2026 (sau): **đạt test01, test03, test04**; test02, test05 còn vướng RC522. Đã viết **firmware chính** `firmware/thu_vien_access/` (F1, F2, F3a, F3b, F4, F5, F7, F8, F12 + khóa/xóa thẻ) – biên dịch được, đã nạp chạy offline trên ESP32 30 pin. Chưa kiểm chứng: quẹt thẻ, CoreIoT. Xem `HUONG_DAN_FIRMWARE.md`.
 >
-> - 14/12/2026 (tối): bạn đã **hàn lại RC522, đọc thẻ được**. Bạn xác nhận 6 thông số phần cứng giữ mặc định (OLED SSD1306 địa chỉ 0x3C, relay kích mức thấp, buzzer chủ động, thứ tự chân keypad như bảng). Firmware chính **chạy offline đúng**: nạp thẻ bằng `1234#`, quẹt vào/ra, đếm người. Đã điền WiFi + token, OLED hiện `WC`, tức là **đã kết nối CoreIoT**. Vậy đã xong khối việc T2, T3 và phần kết nối của T4 sớm hơn lịch. Việc tiếp theo: dựng dashboard và thử lệnh RPC (T4–T5).
+> - 14/12/2026 (tối): đã **hàn lại RC522, đọc thẻ được**. 6 thông số phần cứng giữ mặc định (OLED SSD1306 địa chỉ 0x3C, relay kích mức thấp, buzzer chủ động, thứ tự chân keypad như bảng). Firmware chính **chạy offline đúng**: nạp thẻ bằng `1234#`, quẹt vào/ra, đếm người. Đã điền WiFi + token, OLED hiện `WC`, tức là **đã kết nối CoreIoT**. Vậy đã xong khối việc T2, T3 và phần kết nối của T4 sớm hơn lịch. Việc tiếp theo: dựng dashboard và thử lệnh RPC (T4–T5).
 >
-> - 14/12/2026 (khuya): thêm chế độ đổi mật khẩu bằng keypad (công tắc "Cho phép đổi mã" + `0000`), bạn thử **đổi mã được**. Bạn báo **đã dựng xong dashboard CoreIoT**. Đã sửa lỗi bảng lịch sử: do widget gộp dữ liệu và cột `su_kien` để nhãn mặc định "Temperature". Vậy T4, T5 xong sớm. Còn lại: kiểm thử tổng thể (T6), video demo, báo cáo.
+> - 14/12/2026 (khuya): thêm chế độ đổi mật khẩu bằng keypad (công tắc "Cho phép đổi mã" + `0000`), đã thử **đổi mã được**. **Đã dựng xong dashboard CoreIoT**. Đã sửa lỗi bảng lịch sử: do widget gộp dữ liệu và cột `su_kien` để nhãn mặc định "Temperature". Vậy T4, T5 xong sớm. Còn lại: kiểm thử tổng thể (T6), video demo, báo cáo.
 >
 > - 16/12/2026: F8, F12 đã có sẵn trong firmware. Làm lại F9 bằng nút bấm (chọn thẻ → khóa/mở/xóa), viết mới F13. Biên dịch được, **chưa nạp, chưa chạy thử** (ESP32 chưa cắm vào máy).
 >
+> - 16/12/2026 (sau): đã nạp F9, F13; **kiểm thử đạt**, trừ lỗi quẹt thẻ đã có trong 10 s nạp thẻ. Đã sửa và thêm phần tự khởi động lại RC522 khi bị reset. Đã nạp, thử lại **quẹt được bình thường**. Phần tự khởi động lại RC522 chưa có dịp kiểm chứng riêng.
+>
 > Nguyên tắc: nếu một ngày bị trễ, cắt tính năng "Nên có" trước, không cắt "Bắt buộc".
 
-### 7.3. Giai đoạn cuối (hạn chờ bạn báo) ✅ đã chốt sẽ có DB riêng
+### 7.3. Giai đoạn cuối (hạn chưa xác định) ✅ đã chốt sẽ có DB riêng
 
 | Việc | Kết quả |
 |---|---|
@@ -265,12 +267,12 @@ Relay 💡: Relay 1 = khóa cửa (dùng chung cho vào và ra), Relay 2 = đèn
 4. ~~"Database" theo phương án nào?~~ → ✅ Giai đoạn 1: phương án 1; giai đoạn cuối: có DB riêng (12/12/2026)
 5. ~~Khóa thật hay mô hình?~~ → ✅ Giai đoạn 1 dùng relay + LED/đèn; khóa thật để giai đoạn cuối (12/12/2026)
 6. ~~Deadline giai đoạn 1?~~ → ✅ ~19/12/2026. Còn mở: hạn giai đoạn cuối. ✅ Làm cá nhân (12/12/2026)
-7. ~~Yêu cầu riêng của giảng viên?~~ → ✅ Không có tính năng bắt buộc thêm; mẫu báo cáo bạn sẽ gửi khi đến lúc viết (12/12/2026)
+7. ~~Yêu cầu riêng của giảng viên?~~ → ✅ Không có tính năng bắt buộc thêm; mẫu báo cáo bổ sung khi đến lúc viết (12/12/2026)
 8. ~~Tách mã khách / mã quản lý?~~ → ✅ Giữ 1 mã; khách luôn có quản lý dẫn, quản lý nhập mã (12/12/2026)
 9. ~~Đếm khách thế nào?~~ → ✅ ~~Đếm riêng "lượt khách hôm nay" (12/12/2026)~~ → **Bỏ thống kê khách** (14/12/2026)
 10. ~~Chốt mức ưu tiên và lịch 7 ngày?~~ → ✅ Chốt như mục 7.1, 7.2 (12/12/2026)
 
-**Còn chờ bạn báo:** hạn giai đoạn cuối · mẫu báo cáo (gửi khi viết)
+**Còn thiếu thông tin:** hạn giai đoạn cuối · mẫu báo cáo (bổ sung khi viết)
 
 ---
 
@@ -278,7 +280,7 @@ Relay 💡: Relay 1 = khóa cửa (dùng chung cho vào và ra), Relay 2 = đèn
 
 | Ngày | Nội dung đã chốt |
 |---|---|
-| 12/12/2026 | Đề tài, bài toán, danh sách linh kiện chính, 3 tính năng F1–F3 (theo mô tả ban đầu của bạn) |
+| 12/12/2026 | Đề tài, bài toán, danh sách linh kiện chính, 3 tính năng F1–F3 (theo mô tả ban đầu) |
 | 12/12/2026 | Phân biệt vào/ra: phương án B, một đầu đọc RC522, đảo trạng thái theo thẻ |
 | 12/12/2026 | Loại thẻ: chỉ 13,56 MHz (MIFARE Classic 1K / NTAG213/215); không 125 kHz; không hỗ trợ điện thoại |
 | 12/12/2026 | Database: giai đoạn 1 dùng ESP32 + CoreIoT; giai đoạn cuối sẽ có DB riêng cho dự án (công nghệ chưa chốt) |
@@ -291,9 +293,9 @@ Relay 💡: Relay 1 = khóa cửa (dùng chung cho vào và ra), Relay 2 = đèn
 | 12/12/2026 | Giảng viên không yêu cầu thêm tính năng; mẫu báo cáo sẽ gửi sau |
 | 12/12/2026 | Đã có bộ ESP32 Basic Starter Kit (relay 2 kênh, OLED, buzzer, LED, breadboard, dây) |
 | 12/12/2026 | Demo khóa cửa giai đoạn 1: relay + LED/đèn; khóa điện từ thật để giai đoạn cuối |
-| 14/12/2026 | Cấu hình phần cứng `config.h` giữ mặc định: SSD1306 @0x3C, relay kích mức thấp, buzzer chủ động, chân keypad hàng 32,33,25,26, cột 27,14,13 (theo kết quả test của bạn) |
+| 14/12/2026 | Cấu hình phần cứng `config.h` giữ mặc định: SSD1306 @0x3C, relay kích mức thấp, buzzer chủ động, chân keypad hàng 32,33,25,26, cột 27,14,13 (theo kết quả test) |
 | 14/12/2026 | F3b đổi mật khẩu: công tắc "Cho phép đổi mã" trên CoreIoT; khi bật, bấm `0000` trên keypad → OLED hiện nhập mã mới → bấm 4 số tự lưu; khi tắt thì không đổi được |
 | 14/12/2026 | **Bỏ thống kê khách** (vào lẫn ra): mật khẩu đúng chỉ mở cửa + cửa sổ nạp thẻ 10 s; bỏ `luot_khach_hom_nay` khỏi firmware và dashboard |
 | 16/12/2026 | Giai đoạn 1 làm cả F8, F9, F12, F13 |
-| 16/12/2026 | F7 phần tên/MSSV để giai đoạn 2: bạn xin nhà trường thông tin về định dạng mã thẻ sinh viên Bách Khoa để suy ra tên, MSSV. ⚠️ Chưa kiểm chứng thẻ có cho đọc các thông tin này không |
+| 16/12/2026 | F7 phần tên/MSSV để giai đoạn 2: cần xin nhà trường thông tin về định dạng mã thẻ sinh viên Bách Khoa để suy ra tên, MSSV. ⚠️ Chưa kiểm chứng thẻ có cho đọc các thông tin này không |
 | 16/12/2026 | Board: **chỉ dùng ESP32 30 pin** cho toàn bộ đồ án, kèm module relay rời |

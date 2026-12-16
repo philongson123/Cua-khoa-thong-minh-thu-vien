@@ -2,8 +2,9 @@
 
 > Đề tài HK261-DAGD1-552 – Hệ thống kiểm soát bạn đọc ra, vào thư viện
 > Firmware: `firmware/thu_vien_access/` · Board: ESP32 30 pin · Ngày chạy: ……/12/2026
-> 💡 Bảng do mình soạn (đề xuất, chưa chốt). Cột "Kết quả thực tế" và "Đạt" do bạn điền khi chạy.
+> 💡 Danh sách ca kiểm thử: đề xuất, chưa chốt. Cột "Kết quả thực tế" và "Đạt" điền khi chạy.
 > ✅ Không thống kê khách (chốt 14/12/2026).
+> **Kết quả 16/12/2026 (đánh giá chung):** các ca đã thử đều đạt, trừ lỗi quẹt thẻ đã có trong lúc nạp thẻ. Đã sửa và nạp lại; thử lại **C9 đạt** (quẹt lại được sau khi nạp trùng thẻ). C10 chờ xác nhận. Kết quả từng ca điền vào bảng.
 
 **Chuẩn bị:**
 - Mật khẩu đang là `1234`.
@@ -44,6 +45,8 @@ Ký hiệu: ✅ Đạt · ❌ Không đạt · ➖ Không chạy được
 | C6 | Bấm `1234#`, trong 10 s quẹt thẻ A (đã có) | OLED "THE DA CO", không nạp | | |
 | C7 | Bấm `1234#`, chờ hết 10 s | Relay mở 3 s rồi đóng, hết 10 s tự về màn hình chờ; số người, lượt vào/ra **không đổi** | | |
 | C8 | Bấm `1234#` rồi `*` | Về màn hình chờ ngay, số liệu không đổi | | |
+| C9 | Ngay sau C6, nhấc thẻ A ra, chờ khoảng 3 s, quẹt lại thẻ A | Quẹt được bình thường: OLED "MOI VAO" hoặc "TAM BIET", cửa mở | Quẹt lại được (16/12/2026) | ✅ |
+| C10 | Quẹt thẻ A để vào, bấm ngay `1234#`, quẹt lại thẻ A | OLED "THE DA CO" (không im lặng), số người không đổi | | |
 
 ## D. Dashboard CoreIoT (F3, F4)
 
@@ -98,9 +101,9 @@ Ký hiệu: ✅ Đạt · ❌ Không đạt · ➖ Không chạy được
 |---|---|---|---|---|
 | A – Khởi động | 3 | | | |
 | B – Quẹt thẻ | 6 | | | |
-| C – Mật khẩu, nạp thẻ | 8 | | | |
+| C – Mật khẩu, nạp thẻ | 10 | | | |
 | D – Dashboard | 8 | | | |
 | E – Đổi mật khẩu | 9 | | | |
 | F – Khóa thẻ, reset ngày | 5 | | | |
 | G – Khóa keypad | 5 | | | |
-| **Tổng** | **44** | | | |
+| **Tổng** | **46** | | | |

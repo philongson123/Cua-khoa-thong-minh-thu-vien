@@ -1,9 +1,9 @@
 # Hướng dẫn firmware chính – giai đoạn 1
 
-> Trạng thái (16/12/2026): ✅ Biên dịch được cho ESP32 30 pin (board duy nhất của đồ án). ✅ Theo bạn báo: nạp thẻ, quẹt vào/ra, đếm người chạy đúng khi offline; kết nối CoreIoT thành công (OLED hiện `WC`).
+> Trạng thái (16/12/2026): ✅ Biên dịch được cho ESP32 30 pin (board duy nhất của đồ án). ✅ Đã thử: nạp thẻ, quẹt vào/ra, đếm người chạy đúng khi offline; kết nối CoreIoT thành công (OLED hiện `WC`).
 > ✅ Đã chốt: `config.h` giữ mặc định (SSD1306 @0x3C, relay kích mức thấp, buzzer chủ động, chân keypad như bảng).
-> ✅ Theo bạn báo (14/12/2026): dashboard CoreIoT đã dựng xong; đổi mật khẩu bằng keypad (công tắc + `0000`) chạy được.
-> ⚠️ **Chưa kiểm chứng:** F9 bằng nút bấm và F13 (viết 16/12, chưa nạp); kiểm thử tổng thể từng lệnh trên dashboard (chưa có bảng kết quả). Các mục ghi 💡 là đề xuất, chưa chốt.
+> ✅ Đã thử (14/12/2026): dashboard CoreIoT đã dựng xong; đổi mật khẩu bằng keypad (công tắc + `0000`) chạy được.
+> Các tính năng đã thử đạt ngày 16/12/2026, gồm cả bản sửa lỗi quẹt thẻ đã có trong lúc nạp thẻ. ⚠️ **Chưa kiểm chứng riêng:** tự khởi động lại RC522 khi bị reset; tự đưa số người về 0 khi sang ngày mới. Các mục ghi 💡 là đề xuất, chưa chốt.
 
 ---
 
@@ -28,7 +28,7 @@ Không cần cài thêm thư viện: MQTT và JSON dùng bản có sẵn trong g
 
 1. Mở `thu_vien_access.ino` bằng Arduino IDE (các file khác tự hiện thành tab).
 2. **`config.h`:**
-   - `OLED_SH1106`, `OLED_ADDR`, `RELAY_ACTIVE_LOW`, `BUZZER_PASSIVE`: sửa theo kết quả test01–04 của bạn. Mặc định: SSD1306, 0x3C, relay kích mức thấp, buzzer chủ động.
+   - `OLED_SH1106`, `OLED_ADDR`, `RELAY_ACTIVE_LOW`, `BUZZER_PASSIVE`: sửa theo kết quả test01–04. Mặc định: SSD1306, 0x3C, relay kích mức thấp, buzzer chủ động.
    - Nếu keypad ở test03 phải đổi thứ tự chân, chép lại thứ tự đó vào `KEYPAD_ROWS_PINS` / `KEYPAD_COLS_PINS`.
 3. **`secrets.h`:** nếu chưa có (vừa tải từ GitHub về), chép `secrets.example.h` thành `secrets.h`. Điền WiFi và token (mục 4). Để nguyên giá trị mẫu thì máy **chạy offline** (vẫn quẹt thẻ, nhập mã, đếm người bình thường).
 4. Tools → Board → **ESP32 Dev Module**.
@@ -45,7 +45,7 @@ Không cần cài thêm thư viện: MQTT và JSON dùng bản có sẵn trong g
 | Quẹt thẻ lạ / thẻ bị khóa | LED đỏ, bíp dài, OLED "THE LA" / "THE BI KHOA" |
 | Bấm 4 số + `#` (mặc định **1234**) | Đúng: relay mở ngay, OLED "MOI VAO – Quet the moi de nap", đếm ngược 10 s |
 | … trong 10 s quẹt thẻ mới | Lưu thẻ (trạng thái "ngoài", không cộng số người), OLED "DA NAP THE" |
-| … trong 10 s quẹt thẻ đã có | OLED "THE DA CO", không lưu |
+| … trong 10 s quẹt thẻ đã có | OLED "THE DA CO", không lưu, đóng cửa sổ nạp thẻ. Khoảng 2 s sau quẹt lại được bình thường |
 | … hết 10 s hoặc bấm `*` | Về màn hình chờ, **không đếm khách** (✅ đã chốt 14/12/2026) |
 | Bấm `*` khi đang nhập mã | Xóa mã đang nhập; bấm `*` lần nữa để thoát |
 | Sai mật khẩu | LED đỏ, bíp dài, OLED "SAI MA – Con x lan thu" |
@@ -62,8 +62,8 @@ Không cần cài thêm thư viện: MQTT và JSON dùng bản có sẵn trong g
 
 Góc phải trên OLED: `W` = có WiFi, `C` = đã kết nối CoreIoT, `M` = đang giữ cửa mở từ dashboard, `D` = đang cho phép đổi mã.
 
-✅ Đã chốt (14/12/2026, theo yêu cầu của bạn): đổi mật khẩu bằng keypad, chỉ khi công tắc trên CoreIoT bật; bấm `0000` để vào, bấm đủ 4 số là tự lưu.
-💡 Đề xuất (chưa chốt): mã mới không được là `0000`; công tắc giữ bật tới khi bạn tắt (không tự tắt sau khi đổi); mất điện/khởi động lại thì công tắc về **tắt**; lệnh RPC `setPassword` vẫn giữ để dự phòng.
+✅ Đã chốt (14/12/2026): đổi mật khẩu bằng keypad, chỉ khi công tắc trên CoreIoT bật; bấm `0000` để vào, bấm đủ 4 số là tự lưu.
+💡 Đề xuất (chưa chốt): mã mới không được là `0000`; công tắc giữ bật tới khi được tắt (không tự tắt sau khi đổi); mất điện/khởi động lại thì công tắc về **tắt**; lệnh RPC `setPassword` vẫn giữ để dự phòng.
 
 💡 Đề xuất (chưa chốt): quẹt thẻ đã có trong cửa sổ nạp thẻ thì kết thúc cửa sổ.
 
@@ -116,9 +116,9 @@ Gửi khi có sự kiện và định kỳ 30 s. **Không bao giờ gửi mật 
 
 ### 4.3. Dashboard 💡 (đề xuất, chưa chốt)
 
-✅ 14/12/2026: dữ liệu đã hiện ở tab **Latest telemetry** của device (bạn xác nhận).
+✅ 14/12/2026: dữ liệu đã hiện ở tab **Latest telemetry** của device.
 
-**Tạo dashboard:** Dashboards → **+** → Create new dashboard → đặt tên `Thu vien` → mở → **Edit** (cây bút) → **Add widget**. Mỗi widget: chọn nhóm widget → chọn loại → ở phần **Datasource** chọn device của bạn → chọn khóa (key) → Add. Xong bấm **Save** (dấu ✓).
+**Tạo dashboard:** Dashboards → **+** → Create new dashboard → đặt tên `Thu vien` → mở → **Edit** (cây bút) → **Add widget**. Mỗi widget: chọn nhóm widget → chọn loại → ở phần **Datasource** chọn device của hệ thống → chọn khóa (key) → Add. Xong bấm **Save** (dấu ✓).
 
 | # | Nhóm → loại widget | Cấu hình |
 |---|---|---|
@@ -133,11 +133,11 @@ Gửi khi có sự kiện và định kỳ 30 s. **Không bao giờ gửi mật 
 | 9 | **Command button** ×5 | `theTruoc`, `theTiep`, `khoaTheChon`, `moTheChon`, `xoaTheChon` (F9) |
 | 10 | **Command button** | `unlockKeypad` – mở khóa keypad (F13) |
 
-CoreIoT của bạn không có widget "RPC debug terminal" (bạn kiểm tra 14/12/2026), nên bỏ cách gõ lệnh.
+Tài khoản CoreIoT đang dùng không có widget "RPC debug terminal" (kiểm tra 14/12/2026), nên bỏ cách gõ lệnh.
 
 Widget điều khiển (4–6) cần datasource là device (target device), không phải key telemetry. Firmware nhận được cả `5678` dạng số lẫn `"5678"` dạng chuỗi.
 
-⚠️ Tên nhóm/loại widget theo giao diện ThingsBoard; mình chưa kiểm chứng trên tài khoản CoreIoT của bạn, có thể khác tên một chút.
+⚠️ Tên nhóm/loại widget theo giao diện ThingsBoard; chưa kiểm chứng trên tài khoản CoreIoT đang dùng, có thể khác tên một chút.
 
 ---
 
